@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motasim Ur Rehman — Full-Stack Developer</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0b0f0e;
+      --surface: #121816;
+      --card: #1a211e;
+      --border: #2a3530;
+      --green: #3ddc84;
+      --green-dim: #2aab63;
+      --green-glow: rgba(61,220,132,0.15);
+      --amber: #f5a623;
+      --text: #e8f0eb;
+      --muted: #7a9189;
+      --white: #ffffff;
+      --radius: 12px;
+      --radius-lg: 20px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* NOISE TEXTURE OVERLAY */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ——— NAV ——— */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 5%;
+      background: rgba(11,15,14,0.85);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 2px;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--green); }
+
+    .nav-links {
+      display: flex; gap: 32px; list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.88rem; font-weight: 500; letter-spacing: 0.5px;
+      text-transform: uppercase;
+      transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--green); }
+
+    .nav-cta {
+      background: var(--green);
+      color: #000 !important;
+      padding: 9px 22px;
+      border-radius: 50px;
+      font-weight: 700 !important;
+      letter-spacing: 0.5px;
+      transition: background .25s, transform .2s !important;
+    }
+    .nav-cta:hover { background: #fff !important; transform: scale(1.05); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px; cursor: pointer; background: none; border: none; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--text); border-radius: 2px;
+      transition: .3s;
+    }
+
+    /* ——— HERO ——— */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 120px 5% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animated BG mesh */
+    .hero-mesh {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 40%, rgba(61,220,132,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 10% 80%, rgba(245,166,35,0.05) 0%, transparent 60%),
+        radial-gradient(ellipse 80% 80% at 50% 10%, rgba(61,220,132,0.04) 0%, transparent 60%);
+      animation: meshPulse 8s ease-in-out infinite alternate;
+    }
+    @keyframes meshPulse {
+      from { opacity: 0.6; }
+      to { opacity: 1; }
+    }
+
+    /* Floating shapes */
+    .hero-shape {
+      position: absolute; border-radius: 50%;
+      background: var(--green); opacity: 0.04;
+      animation: float 10s ease-in-out infinite;
+    }
+    .hero-shape:nth-child(1) { width: 300px; height: 300px; top: 10%; right: 15%; animation-delay: 0s; }
+    .hero-shape:nth-child(2) { width: 180px; height: 180px; bottom: 20%; right: 30%; animation-delay: -3s; background: var(--amber); }
+    .hero-shape:nth-child(3) { width: 500px; height: 500px; top: 30%; right: -5%; border-radius: 0; transform: rotate(30deg); animation-delay: -6s; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-30px) rotate(10deg); }
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--green-glow); border: 1px solid rgba(61,220,132,0.25);
+      border-radius: 50px; padding: 6px 16px 6px 10px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem; color: var(--green);
+      letter-spacing: 1px; text-transform: uppercase;
+      margin-bottom: 28px;
+      width: fit-content;
+      animation: fadeUp .7s ease both;
+    }
+    .hero-badge-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green);
+      animation: blink 1.5s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      line-height: 0.95;
+      letter-spacing: 2px;
+      color: var(--white);
+      position: relative; z-index: 1;
+      animation: fadeUp .8s ease .1s both;
+    }
+    .hero h1 .accent { color: var(--green); display: block; }
+    .hero h1 .amber { color: var(--amber); }
+
+    .hero-sub {
+      max-width: 540px;
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin: 24px 0 40px;
+      line-height: 1.75;
+      position: relative; z-index: 1;
+      animation: fadeUp .8s ease .2s both;
+    }
+
+    .hero-actions {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      position: relative; z-index: 1;
+      animation: fadeUp .8s ease .3s both;
+    }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--green); color: #000;
+      font-weight: 700; font-size: 0.95rem;
+      padding: 15px 32px; border-radius: 50px;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background .25s, transform .2s, box-shadow .25s;
+      box-shadow: 0 0 30px rgba(61,220,132,0.25);
+    }
+    .btn-primary:hover {
+      background: #fff; transform: translateY(-2px);
+      box-shadow: 0 0 50px rgba(61,220,132,0.4);
+    }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: transparent; color: var(--text);
+      font-weight: 500; font-size: 0.95rem;
+      padding: 15px 32px; border-radius: 50px;
+      text-decoration: none; border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color .25s, color .25s, transform .2s;
+    }
+    .btn-outline:hover {
+      border-color: var(--green); color: var(--green);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: flex; gap: 48px; margin-top: 72px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+      position: relative; z-index: 1;
+      flex-wrap: wrap;
+      animation: fadeUp .8s ease .4s both;
+    }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem; color: var(--white);
+      letter-spacing: 1px; line-height: 1;
+    }
+    .stat-num span { color: var(--green); }
+    .stat-label {
+      font-size: 0.8rem; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ——— TICKER ——— */
+    .ticker-wrap {
+      background: var(--green);
+      overflow: hidden; padding: 12px 0;
+    }
+    .ticker-track {
+      display: flex; width: max-content;
+      animation: ticker 28s linear infinite;
+    }
+    .ticker-item {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem; font-weight: 700;
+      color: #000; white-space: nowrap;
+      padding: 0 32px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .ticker-dot { width: 6px; height: 6px; background: rgba(0,0,0,0.3); border-radius: 50%; }
+    @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* ——— SECTION COMMON ——— */
+    section { padding: 100px 5%; }
+
+    .section-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem; color: var(--green);
+      letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 16px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-tag::before {
+      content: ''; display: block;
+      width: 24px; height: 1px; background: var(--green);
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1.05; color: var(--white);
+      letter-spacing: 1.5px;
+    }
+    .section-title span { color: var(--green); }
+
+    /* ——— CATEGORIES ——— */
+    .categories { background: var(--surface); }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px; margin-top: 56px;
+    }
+
+    .cat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      position: relative; overflow: hidden;
+      cursor: pointer;
+      transition: transform .3s, border-color .3s, box-shadow .3s;
+      text-decoration: none; color: inherit;
+      display: block;
+    }
+    .cat-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: var(--green);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .3s;
+    }
+    .cat-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(61,220,132,0.3);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px var(--green-glow);
+    }
+    .cat-card:hover::before { transform: scaleX(1); }
+
+    .cat-icon {
+      width: 56px; height: 56px;
+      background: var(--green-glow);
+      border: 1px solid rgba(61,220,132,0.2);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; margin-bottom: 22px;
+    }
+    .cat-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem; color: var(--white);
+      letter-spacing: 1px; margin-bottom: 10px;
+    }
+    .cat-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+    .cat-count {
+      position: absolute; top: 22px; right: 22px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem; color: var(--green);
+      background: var(--green-glow);
+      padding: 4px 10px; border-radius: 50px;
+    }
+
+    /* ——— LISTINGS ——— */
+    .listings-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-end; flex-wrap: wrap; gap: 20px;
+      margin-bottom: 40px;
+    }
+    .filter-tabs {
+      display: flex; gap: 8px; flex-wrap: wrap;
+    }
+    .filter-tab {
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--muted); font-size: 0.82rem; font-weight: 500;
+      padding: 8px 18px; border-radius: 50px; cursor: pointer;
+      transition: all .25s; white-space: nowrap;
+    }
+    .filter-tab.active, .filter-tab:hover {
+      background: var(--green-glow);
+      border-color: var(--green); color: var(--green);
+    }
+
+    .listing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .listing-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+      cursor: pointer;
+    }
+    .listing-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+    }
+    .listing-img {
+      height: 180px;
+      background: var(--surface);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; position: relative;
+      overflow: hidden;
+    }
+    .listing-img-bg {
+      position: absolute; inset: 0;
+      opacity: 0.15;
+    }
+    .listing-badge {
+      position: absolute; top: 12px; left: 12px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem; font-weight: 700;
+      padding: 4px 10px; border-radius: 50px;
+      text-transform: uppercase;
+    }
+    .badge-sell { background: rgba(61,220,132,0.2); color: var(--green); border: 1px solid rgba(61,220,132,0.3); }
+    .badge-buy { background: rgba(245,166,35,0.2); color: var(--amber); border: 1px solid rgba(245,166,35,0.3); }
+
+    .listing-body { padding: 20px; }
+    .listing-body h4 {
+      font-size: 1rem; font-weight: 700; color: var(--white);
+      margin-bottom: 6px;
+    }
+    .listing-meta {
+      font-size: 0.8rem; color: var(--muted);
+      display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .listing-meta span { display: flex; align-items: center; gap: 4px; }
+    .listing-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.7rem; color: var(--green);
+      letter-spacing: 1px;
+    }
+    .listing-price small {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem; color: var(--muted);
+      font-weight: 400; letter-spacing: 0;
+    }
+    .listing-footer {
+      display: flex; justify-content: space-between;
+      align-items: center; padding: 14px 20px;
+      border-top: 1px solid var(--border);
+    }
+    .listing-user { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--muted); }
+    .listing-avatar {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--green-glow); border: 1px solid rgba(61,220,132,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; color: var(--green); font-weight: 700;
+    }
+    .listing-contact {
+      font-size: 0.8rem; color: var(--green); font-weight: 600;
+      text-decoration: none; display: flex; align-items: center; gap: 5px;
+      transition: gap .2s;
+    }
+    .listing-contact:hover { gap: 8px; }
+
+    /* ——— HOW IT WORKS ——— */
+    .how { background: var(--surface); }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0; margin-top: 64px;
+      position: relative;
+    }
+    .steps-grid::before {
+      content: ''; position: absolute;
+      top: 40px; left: 10%; right: 10%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--green), var(--amber), var(--green), transparent);
+      opacity: 0.3;
+    }
+
+    .step {
+      text-align: center; padding: 40px 24px;
+      position: relative;
+    }
+    .step-num {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem; color: var(--green);
+      position: relative; z-index: 1;
+      transition: border-color .3s, box-shadow .3s, background .3s;
+    }
+    .step:hover .step-num {
+      border-color: var(--green);
+      box-shadow: 0 0 30px var(--green-glow);
+      background: var(--green-glow);
+    }
+    .step h3 {
+      font-size: 1rem; font-weight: 700; color: var(--white);
+      margin-bottom: 10px;
+    }
+    .step p { font-size: 0.85rem; color: var(--muted); }
+
+    /* ——— WHY US ——— */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center;
+      margin-top: 16px;
+    }
+    .why-text .section-title { margin-bottom: 24px; }
+    .why-text p { color: var(--muted); line-height: 1.8; margin-bottom: 32px; }
+
+    .feature-list { display: flex; flex-direction: column; gap: 16px; }
+    .feature-item {
+      display: flex; gap: 16px; align-items: flex-start;
+    }
+    .feature-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: var(--green-glow); border: 1px solid rgba(61,220,132,0.2);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .feature-item h4 { font-size: 0.95rem; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+    .feature-item p { font-size: 0.83rem; color: var(--muted); }
+
+    .why-visual {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      position: relative; overflow: hidden;
+    }
+    .why-visual::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(61,220,132,0.06), transparent 70%);
+    }
+    .impact-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem; color: var(--green);
+      letter-spacing: 1px; margin-bottom: 28px;
+      text-transform: uppercase;
+    }
+    .impact-bars { display: flex; flex-direction: column; gap: 20px; }
+    .impact-bar-item { position: relative; }
+    .impact-bar-label {
+      display: flex; justify-content: space-between;
+      font-size: 0.82rem; color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .impact-bar-label span:last-child { color: var(--green); font-weight: 700; }
+    .impact-bar-track {
+      height: 6px; background: var(--border); border-radius: 6px; overflow: hidden;
+    }
+    .impact-bar-fill {
+      height: 100%; border-radius: 6px;
+      background: linear-gradient(90deg, var(--green), var(--amber));
+      animation: barFill 1.5s ease both;
+    }
+    @keyframes barFill { from{width:0} }
+
+    /* ——— TESTIMONIALS ——— */
+    .testimonials { background: var(--surface); }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px; margin-top: 56px;
+    }
+    .testi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      transition: transform .3s;
+    }
+    .testi-card:hover { transform: translateY(-4px); }
+    .testi-quote {
+      font-size: 2rem; color: var(--green);
+      font-family: 'Bebas Neue', sans-serif;
+      margin-bottom: 16px; opacity: 0.5;
+    }
+    .testi-text { font-size: 0.9rem; color: var(--muted); line-height: 1.75; margin-bottom: 24px; }
+    .testi-author { display: flex; align-items: center; gap: 14px; }
+    .testi-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--green-glow);
+      border: 2px solid rgba(61,220,132,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1rem; color: var(--green);
+    }
+    .testi-name { font-weight: 700; font-size: 0.9rem; color: var(--white); }
+    .testi-role { font-size: 0.78rem; color: var(--muted); }
+    .stars { color: var(--amber); font-size: 0.85rem; margin-bottom: 6px; }
+
+    /* ——— CTA BANNER ——— */
+    .cta-section {
+      background: var(--green);
+      padding: 80px 5%;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent 0,
+        transparent 20px,
+        rgba(0,0,0,0.03) 20px,
+        rgba(0,0,0,0.03) 40px
+      );
+    }
+    .cta-section h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      color: #000; letter-spacing: 2px;
+      margin-bottom: 16px; position: relative;
+    }
+    .cta-section p { color: rgba(0,0,0,0.65); font-size: 1.05rem; margin-bottom: 36px; position: relative; }
+    .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; }
+    .btn-dark {
+      background: #000; color: var(--green);
+      padding: 14px 32px; border-radius: 50px;
+      font-weight: 700; font-size: 0.95rem;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background .25s, transform .2s;
+    }
+    .btn-dark:hover { background: var(--surface); transform: translateY(-2px); }
+    .btn-ghost {
+      background: transparent; color: #000;
+      padding: 14px 32px; border-radius: 50px;
+      font-weight: 700; font-size: 0.95rem;
+      text-decoration: none; border: 2px solid rgba(0,0,0,0.3);
+      transition: border-color .25s, transform .2s;
+    }
+    .btn-ghost:hover { border-color: #000; transform: translateY(-2px); }
+
+    /* ——— FOOTER ——— */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 70px 5% 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px; margin-bottom: 56px;
+    }
+    .footer-brand h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem; letter-spacing: 2px; color: var(--white);
+      margin-bottom: 14px;
+    }
+    .footer-brand h3 span { color: var(--green); }
+    .footer-brand p { font-size: 0.87rem; color: var(--muted); line-height: 1.7; max-width: 280px; }
+    .social-links { display: flex; gap: 10px; margin-top: 24px; }
+    .social-btn {
+      width: 38px; height: 38px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; cursor: pointer;
+      transition: border-color .25s, background .25s;
+      color: var(--muted); text-decoration: none;
+    }
+    .social-btn:hover { border-color: var(--green); background: var(--green-glow); color: var(--green); }
+
+    .footer-col h4 {
+      font-size: 0.82rem; font-weight: 700; color: var(--white);
+      text-transform: uppercase; letter-spacing: 1.5px;
+      margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+    .footer-col a { font-size: 0.87rem; color: var(--muted); text-decoration: none; transition: color .2s; }
+    .footer-col a:hover { color: var(--green); }
+
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 32px; border-top: 1px solid var(--border);
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom p { font-size: 0.82rem; color: var(--muted); }
+    .footer-bottom span { color: var(--green); }
+
+    /* ——— SCROLL ANIMATION ——— */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ——— RESPONSIVE ——— */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      nav .nav-cta { display: none; }
+      .why-grid { grid-template-columns: 1fr; gap: 40px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .steps-grid::before { display: none; }
+    }
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 3.2rem; }
+      .hero-stats { gap: 28px; }
+      section { padding: 70px 5%; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .why-visual { display: none; }
+    }
+
+    /* Mobile nav */
+    .mobile-nav {
+      display: none;
+      position: fixed; top: 68px; left: 0; right: 0;
+      background: rgba(11,15,14,0.98);
+      backdrop-filter: blur(20px);
+      padding: 20px 5%;
+      border-bottom: 1px solid var(--border);
+      z-index: 99;
+    }
+    .mobile-nav.open { display: flex; flex-direction: column; gap: 4px; }
+    .mobile-nav a {
+      color: var(--muted); text-decoration: none;
+      font-size: 1rem; padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      transition: color .2s;
+    }
+    .mobile-nav a:last-child { border-bottom: none; }
+    .mobile-nav a:hover { color: var(--green); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">MOTASIM <span>UR</span></a>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#how">How I Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Me</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#projects">Projects</a>
+  <a href="#projects">Work</a>
+  <a href="#how">How I Work</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact Me</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-mesh"></div>
+  <div class="hero-shape"></div>
+  <div class="hero-shape"></div>
+  <div class="hero-shape"></div>
+
+  <div class="hero-badge">
+    <div class="hero-badge-dot"></div>
+    Portfolio — Full Stack Developer
+  </div>
+
+  <h1>
+    MOTASIM UR
+    <span class="accent">REHMAN</span>
+    <span>Full-Stack <span class="amber">Developer</span></span>
+  </h1>
+
+  <p class="hero-sub">
+    I'm a versatile full-stack developer building performant, accessible web apps. I craft front-end experiences and robust back-end systems.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#projects" class="btn-primary">
+      View Projects
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <a href="#contact" class="btn-outline">
+      Contact Me
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+    </a>
+  </div>
+
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">50<span>+</span></div>
+      <div class="stat-label">Projects Completed</div>
+    </div>
+    <div>
+      <div class="stat-num">8<span>+</span></div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div>
+      <div class="stat-num">20<span>+</span></div>
+      <div class="stat-label">Technologies</div>
+    </div>
+    <div>
+      <div class="stat-num">100<span>%</span></div>
+      <div class="stat-label">Client Satisfaction</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <div class="ticker-item"><div class="ticker-dot"></div>React • Node.js • TypeScript • Python</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Next.js • Express • Django • PostgreSQL</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Docker • Kubernetes • AWS • CI/CD</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>GraphQL • REST • WebSockets • Redis</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Frontend Performance • Accessibility</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Open Source Contributions • Testing</div>
+    <!-- duplicate for seamless loop -->
+    <div class="ticker-item"><div class="ticker-dot"></div>React • Node.js • TypeScript • Python</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Next.js • Express • Django • PostgreSQL</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Docker • Kubernetes • AWS • CI/CD</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>GraphQL • REST • WebSockets • Redis</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Frontend Performance • Accessibility</div>
+    <div class="ticker-item"><div class="ticker-dot"></div>Open Source Contributions • Testing</div>
+  </div>
+</div>
+
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="listings-header">
+    <div>
+      <div class="section-tag">Recent Work</div>
+      <h2 class="section-title">Selected <span>Projects</span></h2>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="setFilter(this,'all')">All</button>
+      <button class="filter-tab" onclick="setFilter(this,'frontend')">Frontend</button>
+      <button class="filter-tab" onclick="setFilter(this,'backend')">Backend</button>
+      <button class="filter-tab" onclick="setFilter(this,'fullstack')">Fullstack</button>
+    </div>
+  </div>
+
+  <div class="listing-grid reveal">
+
+    <!-- Project 1 -->
+    <div class="listing-card" data-type="frontend">
+      <div class="listing-img" style="background:linear-gradient(135deg,#0e1f1a,#1a3a2e);">
+        <span style="font-size:3.2rem;position:relative;z-index:1">💻</span>
+        <div class="listing-badge badge-sell">Frontend</div>
+      </div>
+      <div class="listing-body">
+        <h4>E-Commerce UI — React & Next.js</h4>
+        <div class="listing-meta">
+          <span>📍 Remote</span>
+          <span>⚙️ React • Next.js</span>
+          <span>🕐 6mo ago</span>
+        </div>
+        <div class="listing-price">Personal Project <small>UI, Accessibility</small></div>
+      </div>
+      <div class="listing-footer">
+        <div class="listing-user">
+          <div class="listing-avatar">MR</div> Motasim Ur Rehman
+        </div>
+        <a href="#contact" class="listing-contact">View →</a>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="listing-card" data-type="backend">
+      <div class="listing-img" style="background:linear-gradient(135deg,#1a1500,#2e2400);">
+        <span style="font-size:3.2rem;position:relative;z-index:1">🗄️</span>
+        <div class="listing-badge badge-sell">Backend</div>
+      </div>
+      <div class="listing-body">
+        <h4>API Platform — Node & Express</h4>
+        <div class="listing-meta">
+          <span>📍 Remote</span>
+          <span>🏷️ REST • JWT</span>
+          <span>🕐 1y ago</span>
+        </div>
+        <div class="listing-price">Client Work <small>API, Auth</small></div>
+      </div>
+      <div class="listing-footer">
+        <div class="listing-user">
+          <div class="listing-avatar">MR</div> Motasim Ur Rehman
+        </div>
+        <a href="#contact" class="listing-contact">View →</a>
+      </div>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="listing-card" data-type="fullstack">
+      <div class="listing-img" style="background:linear-gradient(135deg,#0e1520,#1a2538);">
+        <span style="font-size:3.2rem;position:relative;z-index:1">🔷</span>
+        <div class="listing-badge badge-buy">Fullstack</div>
+      </div>
+      <div class="listing-body">
+        <h4>Marketplace App — React & Django</h4>
+        <div class="listing-meta">
+          <span>📍 Remote</span>
+          <span>⚖️ PostgreSQL • Docker</span>
+          <span>🕐 9mo ago</span>
+        </div>
+        <div class="listing-price">Freelance <small>Fullstack</small></div>
+      </div>
+      <div class="listing-footer">
+        <div class="listing-user">
+          <div class="listing-avatar">MR</div> Motasim Ur Rehman
+        </div>
+        <a href="#contact" class="listing-contact">View →</a>
+      </div>
+    </div>
+
+    <!-- Project 4 -->
+    <div class="listing-card" data-type="fullstack">
+      <div class="listing-img" style="background:linear-gradient(135deg,#1a0e1a,#2e1a2e);">
+        <span style="font-size:3.2rem;position:relative;z-index:1">⚙️</span>
+        <div class="listing-badge badge-sell">Fullstack</div>
+      </div>
+      <div class="listing-body">
+        <h4>Analytics Dashboard — Vue & Node</h4>
+        <div class="listing-meta">
+          <span>📍 Remote</span>
+          <span>🏭 Data • Charts</span>
+          <span>🕐 2y ago</span>
+        </div>
+        <div class="listing-price">Client Work <small>Data Visualisation</small></div>
+      </div>
+      <div class="listing-footer">
+        <div class="listing-user">
+          <div class="listing-avatar">MR</div> Motasim Ur Rehman
+        </div>
+        <a href="#contact" class="listing-contact">View →</a>
+      </div>
+    </div>
+
+    <!-- Project 5 -->
+    <div class="listing-card" data-type="frontend">
+      <div class="listing-img" style="background:linear-gradient(135deg,#0e1a10,#162a18);">
+        <span style="font-size:3.2rem;position:relative;z-index:1">🎨</span>
+        <div class="listing-badge badge-sell">Frontend</div>
+      </div>
+      <div class="listing-body">
+        <h4>Marketing Site — HTML/CSS</h4>
+        <div class="listing-meta">
+          <span>📍 Remote</span>
+          <span>⚖️ Performance</span>
+          <span>🕐 3mo ago</span>
+        </div>
+        <div class="listing-price">Agency <small>Landing Page</small></div>
+      </div>
+      <div class="listing-footer">
+        <div class="listing-user">
+          <div class="listing-avatar">MR</div> Motasim Ur Rehman
+        </div>
+        <a href="#contact" class="listing-contact">View →</a>
+      </div>
+    </div>
+
+    <!-- Project 6 -->
+    <div class="listing-card" data-type="backend">
+      <div class="listing-img" style="background:linear-gradient(135deg,#1a1000,#2a1a00);">
+        <span style="font-size:3.2rem;position:relative;z-index:1">🌀</span>
+        <div class="listing-badge badge-buy">Backend</div>
+      </div>
+      <div class="listing-body">
+        <h4>Messaging Service — Go & Redis</h4>
+        <div class="listing-meta">
+          <span>📍 Remote</span>
+          <span>⚖️ Real-time</span>
+          <span>🕐 1y ago</span>
+        </div>
+        <div class="listing-price">Side Project <small>Scalability</small></div>
+      </div>
+      <div class="listing-footer">
+        <div class="listing-user">
+          <div class="listing-avatar">MR</div> Motasim Ur Rehman
+        </div>
+        <a href="#contact" class="listing-contact">View →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="text-align:center;margin-top:44px;">
+    <a href="#contact" class="btn-outline" style="display:inline-flex">View All Projects &nbsp;→</a>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div style="text-align:center">
+    <div class="section-tag" style="justify-content:center;text-align:center">My Process</div>
+    <h2 class="section-title" style="text-align:center">How I <span>Work</span></h2>
+  </div>
+
+  <div class="steps-grid reveal">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>Discover &amp; Plan</h3>
+      <p>I start by understanding goals, users, and constraints, then define scope and a project roadmap.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>Design &amp; Prototype</h3>
+      <p>I create wireframes and interactive prototypes to validate UX and align on visual direction.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>Build &amp; Test</h3>
+      <p>I implement the front-end and back-end with automated tests, performance tuning, and code reviews.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h3>Deploy &amp; Maintain</h3>
+      <p>I deploy via CI/CD, monitor applications in production, and iterate on feedback for continuous improvement.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" style="padding-top:80px;">
+  <div class="why-grid reveal">
+    <div class="why-text">
+      <div class="section-tag">About Me</div>
+      <h2 class="section-title">Motasim Ur <span>Rehman</span><br>Full-Stack Developer</h2>
+      <p>I build modern web applications with a focus on performance, accessibility, and maintainable architecture. I handle both frontend and backend, shipping end-to-end solutions.</p>
+
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-icon">🧩</div>
+          <div>
+            <h4>Frontend Expertise</h4>
+            <p>React, Next.js, Vue, TypeScript, HTML5, CSS3 — pixel-perfect interfaces and accessibility-first design.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">⚙️</div>
+          <div>
+            <h4>Backend & APIs</h4>
+            <p>Node.js, Express, Django, PostgreSQL, REST/GraphQL — scalable APIs and reliable data models.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">☁️</div>
+          <div>
+            <h4>DevOps & Deployment</h4>
+            <p>Docker, Kubernetes, AWS, CI/CD pipelines — automated deployments and observability.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🔒</div>
+          <div>
+            <h4>Full-Stack Developer</h4>
+            <p>End-to-end product delivery: from prototyping to production, maintenance, and scaling.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-visual">
+      <div class="impact-title">Skills Proficiency</div>
+      <div class="impact-bars">
+        <div class="impact-bar-item">
+          <div class="impact-bar-label"><span>Frontend</span><span>95%</span></div>
+          <div class="impact-bar-track"><div class="impact-bar-fill" style="width:95%"></div></div>
+        </div>
+        <div class="impact-bar-item">
+          <div class="impact-bar-label"><span>Backend</span><span>90%</span></div>
+          <div class="impact-bar-track"><div class="impact-bar-fill" style="width:90%"></div></div>
+        </div>
+        <div class="impact-bar-item">
+          <div class="impact-bar-label"><span>DevOps</span><span>82%</span></div>
+          <div class="impact-bar-track"><div class="impact-bar-fill" style="width:82%"></div></div>
+        </div>
+        <div class="impact-bar-item">
+          <div class="impact-bar-label"><span>System Design</span><span>88%</span></div>
+          <div class="impact-bar-track"><div class="impact-bar-fill" style="width:88%"></div></div>
+        </div>
+      </div>
+
+      <div style="margin-top:36px;padding-top:28px;border-top:1px solid var(--border)">
+        <div style="font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--green);letter-spacing:1px;margin-bottom:16px">TOOLS & STACK</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div style="background:var(--surface);border-radius:10px;padding:16px;border:1px solid var(--border)">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--green)">React</div>
+            <div style="font-size:0.75rem;color:var(--muted)">Next.js • TypeScript • Vite</div>
+          </div>
+          <div style="background:var(--surface);border-radius:10px;padding:16px;border:1px solid var(--border)">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--amber)">Node</div>
+            <div style="font-size:0.75rem;color:var(--muted)">Express • Django • PostgreSQL</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-tag">Recommendations</div>
+  <h2 class="section-title">Trusted by <span>Clients</span></h2>
+
+  <div class="testi-grid reveal">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Motasim delivered our platform on time with exceptional attention to performance and UX. Highly recommended.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">SK</div>
+        <div>
+          <div class="testi-name">Sohail Karim</div>
+          <div class="testi-role">Product Manager</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Working with Motasim was smooth — excellent communication and a pragmatic delivery approach.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">FN</div>
+        <div>
+          <div class="testi-name">Farah Naz</div>
+          <div class="testi-role">CTO</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★☆</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Delivered a robust backend and helped shape our deployment strategy — stable and maintainable systems.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">TH</div>
+        <div>
+          <div class="testi-name">Tariq Hussain</div>
+          <div class="testi-role">Engineering Lead</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <h2>LET'S BUILD SOMETHING TOGETHER</h2>
+  <p>Available for freelance and full-time roles. Let's discuss your project and how I can help.</p>
+  <div class="cta-btns">
+    <a href="#" class="btn-dark">
+      Hire Me — Let's Talk
+    </a>
+    <a href="#" class="btn-ghost">
+      View My Work
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>MOTASIM <span>UR</span></h3>
+      <p>Full-stack developer building reliable web applications. Based remotely — available for hire.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn">in</a>
+        <a href="#" class="social-btn">𝕏</a>
+        <a href="#" class="social-btn">f</a>
+        <a href="#" class="social-btn">📱</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Marketplace</h4>
+      <ul>
+        <li><a href="#">Browse Listings</a></li>
+        <li><a href="#">Post a Listing</a></li>
+        <li><a href="#">Machinery Auctions</a></li>
+        <li><a href="#">Price Index</a></li>
+        <li><a href="#">Export Listings</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Materials</h4>
+      <ul>
+        <li><a href="#">PET Flakes & Regrind</a></li>
+        <li><a href="#">HDPE / LDPE</a></li>
+        <li><a href="#">PP & ABS</a></li>
+        <li><a href="#">PVC Compound</a></li>
+        <li><a href="#">Mixed Plastic Scrap</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#contact">Hire Me</a></li>
+        <li><a href="#contact">Work With Me</a></li>
+        <li><a href="#">Resume</a></li>
+        <li><a href="#">Privacy</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 <span>Motasim Ur Rehman</span>. All rights reserved.</p>
+    <p>📞 +92-300-0000000 &nbsp;|&nbsp; ✉️ motasim@example.com</p>
+  </div>
+</footer>
+
+<script>
+  // Hamburger toggle
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  hamburger.addEventListener('click', () => {
+    mobileNav.classList.toggle('open');
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Listing filter
+  function setFilter(btn, type) {
+    document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.listing-card').forEach(card => {
+      if (type === 'all' || card.dataset.type === type) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Nav scroll style
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 60) {
+      nav.style.borderBottomColor = 'rgba(61,220,132,0.1)';
+    } else {
+      nav.style.borderBottomColor = '';
+    }
+  });
+</script>
+</body>
+</html>
